@@ -1,0 +1,28 @@
+# PHP hata raporlamasını açma
+php_flag display_errors on
+php_value error_reporting E_ALL
+
+# PHP'nin memory_limit değerini artırma
+php_value memory_limit 128M
+
+# MySQL'deki strict mode'u kapatma
+php_flag mysqli.reconnect on
+
+# Session ayarları
+php_value session.gc_maxlifetime 7200
+php_value session.cookie_lifetime 7200
+
+# Varsayılan karakter seti
+AddDefaultCharset UTF-8
+
+# Dizin listelemeyi engelleme
+Options -Indexes
+
+# Güvenli mod ayarları
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Direkt PHP dosyalarına erişimi engelleme
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{REQUEST_FILENAME} \.(inc|bak|sql|old|sh|conf)$
+    RewriteRule ^(.*)$ - [F,L]
+</IfModule> 
